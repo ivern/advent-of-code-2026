@@ -1,7 +1,6 @@
 import aoc.Day;
+import util.Counter;
 
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -10,30 +9,20 @@ public class Day01 extends Day {
 
     @Override
     protected Long partOne(List<String> input) {
-        Map<Long, Long> histogram = new HashMap<>();
+        Counter<Long> counter = new Counter<>();
+        input.forEach(s -> counter.increment(Long.parseLong(s)));
 
-        for (var line : input) {
-            histogram.merge(Long.parseLong(line), 1L, Long::sum);
-        }
-
-        var sorted = histogram.entrySet().stream()
-                .sorted(Comparator.<Map.Entry<Long, Long>>comparingLong(Map.Entry::getValue).reversed())
-                .toList();
+        List<Map.Entry<Long, Integer>> sorted = counter.descending();
 
         return sorted.get(0).getKey() * sorted.get(1).getKey() * sorted.get(2).getKey();
     }
 
     @Override
     protected Long partTwo(List<String> input) {
-        Map<Long, Long> histogram = new HashMap<>();
+        Counter<Long> counter = new Counter<>();
+        input.forEach(s -> counter.increment(Long.parseLong(s)));
 
-        for (var line : input) {
-            histogram.merge(Long.parseLong(line), 1L, Long::sum);
-        }
-
-        var sorted = histogram.entrySet().stream()
-                .sorted(Comparator.comparingLong(Map.Entry::getValue))
-                .toList();
+        List<Map.Entry<Long, Integer>> sorted = counter.ascending();
 
         return sorted.get(0).getKey() * sorted.get(1).getKey() * sorted.get(2).getKey();
     }
