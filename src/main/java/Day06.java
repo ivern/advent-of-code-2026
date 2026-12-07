@@ -22,7 +22,7 @@ public class Day06 extends Day {
     protected Long partTwo(List<String> input) {
         int[][] grid = buildGrid(input);
         int m = grid.length;
-        
+
         for (int k = 0; k < 5; ++k) {
             int row1 = 0, col1 = 0, row2 = 0, col2 = 0, row3 = 0, col3 = 0, targetRow = 0, targetCol = 0;
             for (int i = 0; i < m; ++i) {
@@ -49,13 +49,13 @@ public class Day06 extends Day {
             // Check if the same delta would put 2/3 in the right spots
             if (row2 + dr == 29 && col2 + dc == 59 && row3 + dr == 56 && col3 + dc == 35) {
                 System.out.println("Target coordinates: " + (targetRow + dr) + "," + (targetCol + dc));
-                return 1L;
+                return -1L;
             }
 
             rotate(grid);
         }
 
-        return 0L;
+        throw new RuntimeException("unable to find correct grid configuration");
     }
 
     // Rotate 90 degrees clockwise
