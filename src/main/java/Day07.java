@@ -144,6 +144,15 @@ public class Day07 extends Day {
                                 (lhs.getPosition().col() + rhs.getPosition().col()) / 2));
                         advanced = true;
                     }
+
+                    for (Pair<String, String> aside : location.getAsides()) {
+                        if (aside.first().equals(lhs.getLabel())) {
+                            Location realLhs = locations.get(aside.second());
+
+                        } else if (aside.first().equals(rhs.getLabel())) {
+
+                        }
+                    }
                 }
 
                 for (Pair<String, String> aside : location.getAsides()) {
@@ -178,8 +187,8 @@ public class Day07 extends Day {
             }
 
             if (loc.getOffsets().keySet().stream().anyMatch(k -> !locations.get(k).hasPosition())
-//                    || loc.getBetweens().stream().anyMatch(k -> !locations.get(k.first()).hasPosition() || !locations.get(k.second()).hasPosition())
-                    || loc.getAsides().stream().anyMatch(k -> !locations.get(k.first()).hasPosition() || !locations.get(k.second()).hasPosition())
+                    || loc.getBetweens().stream().anyMatch(k -> locations.get(k.first()).hasPosition() ^ locations.get(k.second()).hasPosition())
+                    || loc.getAsides().stream().anyMatch(k -> locations.get(k.first()).hasPosition() ^ locations.get(k.second()).hasPosition())
             ) {
                 int i = 0;
             }
